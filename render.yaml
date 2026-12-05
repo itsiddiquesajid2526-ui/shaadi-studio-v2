@@ -1,0 +1,21 @@
+# Render.com blueprint — repo me ye file hone se ek click me deploy ho jata hai.
+services:
+  - type: web
+    name: shaadi-studio
+    runtime: node
+    plan: free
+    buildCommand: echo "no build needed"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.11.1
+      - key: SEED_DEMO
+        value: "true"
+      # Ye do values Render dashboard -> Environment me daalo (Upstash free DB):
+      - key: UPSTASH_REDIS_REST_URL
+        sync: false
+      - key: UPSTASH_REDIS_REST_TOKEN
+        sync: false
+      - key: EDIT_SECRET
+        generateValue: true

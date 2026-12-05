@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print card — Shaadi Studio</title>
+<style>
+  /* the printed card is phone-sized: one column, warm paper */
+  @page { size: A4; margin: 12mm; }
+  html,body{margin:0;background:#f2ece0;font-family:Georgia,serif}
+  #sheet{max-width:390px;margin:0 auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.15)}
+  .bar{position:sticky;top:0;display:flex;gap:8px;justify-content:center;padding:12px;background:#191410;color:#f0e5cf;font-family:-apple-system,sans-serif;font-size:12px}
+  .bar button{padding:8px 14px;border-radius:9px;border:1px solid #4a3d2c;background:#241d16;color:#f8f1e2;cursor:pointer;font-weight:700}
+  .bar a{color:#e2c579;text-decoration:none;align-self:center}
+  @media print{ .bar{display:none} html,body{background:#fff} #sheet{max-width:none;box-shadow:none} }
+</style>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="bar no-print">
+  <button onclick="window.print()">Print / Save as PDF</button>
+  <a href="/studio">← back to studio</a>
+</div>
+<div id="sheet"><div style="padding:40px;text-align:center;color:#7b6e5d">Building your card…</div></div>
+<script src="/invite.js"></script>
+<script>
+  // Re-uses the exact guest invite markup, minus the opening animation.
+  const qs = new URLSearchParams(location.search);
+  const slug = qs.get('s');
+  fetch('/api/designs/' + encodeURIComponent(slug)).then(r => r.json()).then(d => {
+    if(!d.design){ document.getElementById('sheet').textContent = 'Invite not found'; return; }
+    document.title = d.design.couple.a + ' & ' + d.design.couple.b + ' — invitation card';
+    document.getElementById('sheet').innerHTML = Invite.html(d.design, { skipCover: true });
+  }).catch(() => { document.getElementById('sheet').textContent = 'Could not load'; });
+</script>
+</body>
+</html>
